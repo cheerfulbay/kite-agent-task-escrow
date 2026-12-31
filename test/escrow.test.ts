@@ -17,6 +17,7 @@ describe('KiteTaskEscrowClient', () => {
   it('determines deadline expiration status correctly', () => {
     const deadline = 1718000000;
     expect(KiteTaskEscrowClient.isDeadlinePassed(deadline, 1717999999)).toBe(false);
+    expect(KiteTaskEscrowClient.isDeadlinePassed(deadline, deadline)).toBe(false);
     expect(KiteTaskEscrowClient.isDeadlinePassed(deadline, 1718000001)).toBe(true);
   });
 });
